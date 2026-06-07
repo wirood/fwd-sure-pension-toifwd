@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FWD Sure Pension 85/5, 85/60 | วางแผนบำนาญลดหย่อนภาษี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+    :root {
+        --primary: #e86614; 
+        --primary-light: #fff2e8;
+        --secondary: #06C755; 
+        --gold: #d4af37;
+        --gold-light: #fbf8f1;
+        --text-dark: #222222;
+        --text-grey: #555555;
+        --bg-color: #f4f6f8;
+        --border-color: #e2e8f0;
+    }
+
+    body {
+        font-family: 'Prompt', sans-serif;
+        background-color: var(--bg-color);
+        margin: 0; padding: 0; color: var(--text-dark);
+        word-break: keep-all;
+        overflow-wrap: break-word;
+    }
+
+    #main-content {
+        padding-bottom: 110px; 
+    }
+
+    /* --- Banner Style --- */
+    .header-banner {
+        max-width: 1100px;
+        margin: 30px auto 0;
+        padding: 0 20px;
+        position: relative;
+    }
+    .header-banner img {
+        width: 100%; 
+        height: auto; 
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        display: block;
+        background-color: #e2e8f0;
+        min-height: 200px;
+        object-fit: cover;
+    }
+    .header-title-box {
+        background: linear-gradient(135deg, var(--primary), #d15a10);
+        padding: 25px 40px;
+        border-radius: 16px;
+        color: white;
+        margin: 25px 30px 0 30px !important; /* ล็อกตำแหน่งไม่ให้ทับรูป */
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 10px 25px rgba(232, 102, 20, 0.3);
+        text-align: center;
+    }
+    .header-title-box h1 { margin: 0; font-size: 28px; font-weight: 700; }
+    .header-title-box p { margin: 8px 0 0; font-size: 16px; color: var(--primary-light); opacity: 0.95; }
+
+    .container {
+        max-width: 1100px; margin: 30px auto 40px; padding: 0 20px;
+        display: flex; gap: 30px; align-items: stretch;
+    }
+
+    /* --- Left Panel --- */
+    .left-panel {
+        width: 420px; flex-shrink: 0;
+        display: flex; flex-direction: column;
+    }
+
+    .card {
+        background: white; border-radius: 16px; padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 20px;
+        border-top: 4px solid var(--primary);
+    }
+
+    .agent-card {
+        margin-top: auto; 
+        margin-bottom: 0;
+        padding: 20px; 
+        background: white; border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .card h2 { font-size: 20px; margin: 0 0 20px 0; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+    .card h2 i { color: var(--primary); }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--text-grey); }
+
+    .btn-group { display: flex; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; }
+    .btn-opt {
+        flex: 1; padding: 12px; border: none; background: white; cursor: pointer;
+        font-family: 'Prompt'; font-size: 15px; transition: 0.3s;
+        display: flex; justify-content: center; align-items: center; gap: 8px;
+    }
+    .btn-opt i { font-size: 16px; opacity: 0.7; }
+    .btn-opt.active { background: var(--primary); color: white; font-weight: 600; }
+    .btn-opt.active i { opacity: 1; }
+    .btn-opt:disabled { background-color: #f5f5f5; color: #b2b2b2; cursor: not-allowed; }
+
+    input[type="number"], select {
+        width: 100%; padding: 12px 15px; border: 1px solid var(--border-color);
+        border-radius: 12px; font-family: 'Prompt'; font-size: 15px; box-sizing: border-box;
+        background-color: #fafafa; outline: none; transition: border 0.3s;
+    }
+    input[type="number"]:focus, select:focus {
+        border-color: var(--primary); background-color: white;
+    }
+
+    .sum-box { background: var(--primary-light); border-radius: 12px; padding: 20px; border: 1px solid #ffdec7; }
+    
+    input[type=range] {
+        -webkit-appearance: none;
+        width: 100%; height: 8px; background: #e0e0e0;
+        border-radius: 4px; outline: none; margin: 20px 0;
+    }
+    input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 40px; height: 40px; border-radius: 50%;
+        background-color: white; border: 2px solid var(--primary);
+        cursor: pointer; box-shadow: 0 2px 6px rgba(232, 102, 20, 0.3);
+        background-position: center; background-repeat: no-repeat; background-size: 24px;
+    }
+    input[type=range].gender-m::-webkit-slider-thumb { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='22'%3E👨%3C/text%3E%3C/svg%3E"); }
+    input[type=range].gender-f::-webkit-slider-thumb { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='22'%3E👩%3C/text%3E%3C/svg%3E"); }
+
+    .quick-sums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 5px; }
+    .quick-sums button {
+        padding: 8px; font-size: 13px; font-family: 'Prompt'; background: white;
+        border: 1px solid var(--primary); border-radius: 8px; cursor: pointer; color: var(--text-dark);
+        font-weight: 500; transition: 0.2s;
+    }
+    .quick-sums button:hover:not(:disabled) { background: var(--primary); color: white; }
+
+    /* --- Right Panel --- */
+    .right-panel { flex: 1; display: flex; flex-direction: column; }
+
+    /* --- Coverage --- */
+    .coverage-card {
+        background: white; border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 30px;
+        overflow: hidden; border: 1px solid var(--border-color);
+        display: flex; flex-direction: column;
+    }
+    .cov-row { display: flex; }
+    .cov-left {
+        background: var(--primary); color: white; flex: 0 0 180px;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 600; font-size: 16px; text-align: center; padding: 20px 15px;
+        box-sizing: border-box;
+    }
+    .cov-right { flex: 1; padding: 20px 25px; box-sizing: border-box; }
+    .cov-right-top { background: var(--primary-light); border-bottom: 1px solid #eee; }
+    .cov-val-num { font-size: 26px; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+    .cov-val-sub { font-size: 13px; color: var(--text-grey); line-height: 1.5; }
+
+    .cov-timeline { padding: 35px 25px 25px; background: white; }
+    .timeline-track {
+        position: relative; height: 2px; border-top: 2px dashed #d1d1d1;
+        margin-bottom: 35px; margin-top: 5px; margin-left: 5px; margin-right: 5px;
+    }
+    .t-dot {
+        position: absolute; top: -6px; width: 10px; height: 10px;
+        background: #d1d1d1; border-radius: 50%; transform: translateX(-50%);
+    }
+    .t-dot.highlight { background: var(--primary); width: 14px; height: 14px; top: -8px; }
+    .t-dot span {
+        position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+        font-size: 13px; color: var(--text-grey); white-space: nowrap; font-weight: 500;
+    }
+    .t-dot.highlight span { color: var(--primary); font-weight: 700; }
+    
+    .pay-bar {
+        padding: 8px 15px; border-radius: 6px; font-size: 13px;
+        font-weight: 600; margin-bottom: 10px; color: #333; position: relative;
+    }
+    .bar-5 { background: #ffeaa7; width: 25%; border-left: 4px solid #fdcb6e; }
+    .bar-60 { background: #a8e6cf; width: 60%; border-left: 4px solid #10ac84; }
+
+    .cov-row-bot { border-top: 1px solid var(--border-color); }
+    .cov-bot-right { display: flex; justify-content: space-between; align-items: center; background: white; }
+    .bot-text-main { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+    .bot-text-sub { font-size: 14px; color: var(--text-grey); margin-top: 3px; }
+    .cashback-circle {
+        background: var(--primary); color: white; border-radius: 50%;
+        width: 125px; height: 125px;
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+        box-shadow: 0 0 0 5px white, 0 0 0 7px var(--primary-light), 0 5px 15px rgba(232, 102, 20, 0.3);
+        flex-shrink: 0; margin-right: 15px; text-align: center;
+    }
+    .cashback-circle i { font-size: 26px; margin-bottom: 2px; }
+    .cashback-circle .txt-1 { font-size: 14px; }
+    .cashback-circle .txt-2 { font-size: 18px; font-weight: 700; margin-top: -2px; }
+
+    /* --- Plans --- */
+    .plan-card {
+        background: white; border: 2px transparent; border-radius: 16px; padding: 20px;
+        margin-bottom: 15px; cursor: pointer; transition: 0.3s; position: relative;
+        display: flex; justify-content: space-between; align-items: flex-start;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03); gap: 15px; flex-wrap: wrap;
+    }
+    .plan-card.active { border-color: var(--primary); background: #fffaf7; border: 2px solid var(--primary); }
+    .plan-card.disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); border: 2px solid transparent;}
+    
+    .plan-info { flex: 1; }
+    .plan-info h3 { margin: 0; font-size: 18px; color: var(--text-dark); }
+    .plan-info p { margin: 5px 0 0 0; font-size: 13px; color: var(--text-grey); }
+
+    .plan-price { text-align: right; min-width: 150px; display: flex; flex-direction: column; justify-content: center; }
+    .price-num { font-size: 26px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .price-unit { font-size: 13px; color: var(--text-grey); }
+
+    /* --- Generate Table Button --- */
+    .generate-table-btn {
+        display: block; width: 100%; padding: 18px; margin-top: 25px;
+        background: linear-gradient(135deg, var(--primary), #d15a10);
+        color: white; border: none; border-radius: 16px;
+        font-family: 'Prompt', sans-serif; font-size: 18px; font-weight: 600;
+        cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 8px 20px rgba(232, 102, 20, 0.25);
+        text-align: center;
+    }
+    .generate-table-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(232, 102, 20, 0.35); }
+    .generate-table-btn i { margin-right: 8px; }
+
+    .sticky-bar {
+        position: fixed; bottom: 0; left: 0; width: 100%; background: white;
+        box-shadow: 0 -5px 25px rgba(0,0,0,0.1); padding: 15px 0; z-index: 1000;
+        display: none; border-top: 3px solid var(--primary);
+    }
+    .sticky-bar.show { display: block; animation: slideUp 0.4s ease; }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .sticky-content { max-width: 1100px; margin: auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+    .btn-line {
+        background: var(--secondary); color: white; padding: 12px 25px; border-radius: 12px;
+        text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .age-dob-box { background-color: white; border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+
+    /* --- Agent Profile Style --- */
+    .agent-profile { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; text-align: left; }
+    .agent-info-wrapper { display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; }
+    .agent-photo {
+        width: 115px !important; height: 115px !important; min-width: 115px;
+        border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: block;
+        border: 3px solid var(--primary);
+    }
+    .btn-call {
+        display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: white; 
+        padding: 8px 18px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 600; 
+        margin-top: 10px; box-shadow: 0 4px 15px rgba(232,102,20,0.2);
+    }
+    .age-warning { color: #e74c3c; font-size: 13px; margin-top: 8px; font-weight: 500; display: none; text-align: center; }
+
+    /* =========================================
+       REPORT OVERLAY STYLES 
+       ========================================= */
+    #report-overlay {
+        display: none; position: absolute; top: 0; left: 0; width: 100%; min-height: 100vh;
+        background: #f4f6f8; z-index: 999999; padding: 20px; box-sizing: border-box;
+    }
+    .close-report-btn {
+        position: fixed; top: 15px; right: 15px; background: #e86614; color: white;
+        border: none; border-radius: 50%; width: 45px; height: 45px; font-size: 20px;
+        cursor: pointer; z-index: 1000000; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        display: flex; align-items: center; justify-content: center; transition: 0.2s;
+    }
+    .close-report-btn:hover { background: #d15a10; transform: scale(1.05); }
+
+    .report-container { max-width: 900px; margin: 0 auto 30px; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); position: relative;}
+    .report-header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid var(--primary); padding-bottom: 20px; }
+    .report-header h1 { color: var(--primary); margin: 0 0 10px 0; font-size: 28px; }
+    
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; background: #fffaf7; padding: 20px; border-radius: 8px; border: 1px solid #ffe8d6; }
+    .info-item { display: flex; justify-content: space-between; font-size: 15px; align-items: center; }
+    .info-item span { font-weight: 600; color: var(--primary); font-size: 17px; }
+    
+    .summary-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; margin-bottom: 20px; }
+    .s-card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    .s-card.highlight { background: var(--primary); color: white; border: none; }
+    .s-card.green { background: #06C755; color: white; border: none; }
+    .s-card.gray { background: #f8f9fa; border: 1px solid #e2e8f0; }
+    .s-card .s-title { font-size: 14px; opacity: 0.9; margin-bottom: 5px; }
+    .s-card .s-val { font-size: 24px; font-weight: 700; }
+    
+    .report-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: center; margin-bottom: 20px; }
+    .report-table th { background-color: var(--primary); color: white; padding: 12px; font-weight: 500; border: 1px solid #d15a10; }
+    .report-table td { padding: 10px; border: 1px solid #e2e8f0; }
+    
+    .phase-pay td { background-color: #fffaf7; }
+    .phase-wait td { background-color: #ffffff; color: #666; }
+    .phase-receive td { background-color: #f0fdf4; font-weight: 500; }
+    .phase-receive td:nth-child(5) { color: #06C755; font-weight: 700; font-size: 15px; }
+    
+    .report-footer { margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; color: #555; }
+    .report-footer-left { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; justify-content: center; }
+    
+    .action-buttons { text-align: center; margin-top: 30px; margin-bottom: 50px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .btn-act { padding: 12px 25px; border-radius: 8px; font-family: 'Prompt'; cursor: pointer; font-size: 16px; border: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; }
+    .btn-print { background: #333; color: white; }
+    .btn-save { background: #06C755; color: white; box-shadow: 0 4px 15px rgba(6, 199, 85, 0.3); }
+    .btn-pdf { background: #e74c3c; color: white; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3); }
+    .btn-act:hover:not(:disabled) { opacity: 0.9; transform: translateY(-2px); }
+    .btn-act:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    @media print {
+        #main-content, #sticky-bar, .action-buttons, .close-report-btn { display: none !important; }
+        body { background: white; padding: 0; }
+        #report-overlay { position: static; min-height: auto; padding: 0; display: block !important; }
+        .report-container { box-shadow: none; padding: 0; max-width: 100%; margin: 0; }
+        .summary-cards { page-break-inside: avoid; }
+        .report-table { font-size: 12px; }
+    }
+
+    @media (max-width: 850px) {
+        .container { flex-direction: column; align-items: stretch; margin-top: 20px; }
+        .left-panel { width: 100%; }
+        .header-banner { margin-top: 20px; }
+        /* --- Lock Box Position Mobile --- */
+        .header-title-box { margin: 25px 15px 0 15px !important; padding: 20px; }
+        .header-title-box h1 { font-size: 22px; }
+        .cov-row { flex-direction: column; }
+        .cov-left { width: 100%; flex: auto; padding: 12px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .cov-bot-right { flex-direction: column; text-align: center; gap: 20px; }
+        .cashback-circle { margin-right: 0; margin-top: 10px; }
+        .plan-price { text-align: left; margin-top: 10px; }
+        .agent-profile { text-align: center; }
+        .agent-info-wrapper { flex-direction: column; text-align: center; gap: 15px; }
+        .btn-call { width: 100%; justify-content: center; }
+        
+        .info-grid { grid-template-columns: 1fr; }
+        .summary-cards { grid-template-columns: 1fr; gap: 10px; }
+        .report-footer { flex-direction: column; text-align: center; gap: 15px; }
+        .report-footer div { text-align: center !important; }
+        .btn-act { width: 100%; justify-content: center; }
+        #report-overlay { padding: 10px; }
+        .report-container { padding: 20px; }
+    }
+</style>
+</head>
+<body>
+
+<div id="main-content">
+    <div class="header-banner">
+        <img src="banner.jpg" alt="FWD Sure Pension" onerror="this.src='https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&q=80&w=1200&h=400'">
+        <div class="header-title-box">
+            <h1>เอฟดับบลิวดี ชัวร์ เพนชัน 85/5, 85/60</h1>
+            <p>บำนาญแบบลดหย่อนได้ วางแผนชีวิตหลังเกษียณอย่างมีประสิทธิภาพ</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="left-panel">
+            <div class="card">
+                <h2><i class="fa-solid fa-calculator"></i> คำนวณเบี้ยประกัน</h2>
+                
+                <div class="form-group">
+                    <label>เพศ</label>
+                    <div class="btn-group">
+                        <button class="btn-opt active" id="m-btn" onclick="setGender('male')"><i class="fa-solid fa-mars"></i> ชาย</button>
+                        <button class="btn-opt" id="f-btn" onclick="setGender('female')"><i class="fa-solid fa-venus"></i> หญิง</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="age-dob-box">
+                        <div style="flex: 1; min-width: 90px;">
+                            <label style="margin-bottom: 5px;">อายุ (ปี)</label>
+                            <input type="number" id="age-input" value="30" min="20" max="55" oninput="handleManualAge()" style="text-align: center;">
+                        </div>
+                        
+                        <div style="font-size: 13px; color: var(--text-grey); font-weight: 500; text-align: center;">หรือ</div>
+
+                        <div style="flex: 2; min-width: 180px;">
+                            <label style="color: var(--primary); margin-bottom: 5px; text-align: center;">ระบุวันเกิด</label>
+                            <div style="display: flex; gap: 5px; justify-content: center;">
+                                <select id="dob-day" style="padding: 12px 5px; cursor: pointer;" onchange="calculateAgeFromDOB()"><option value="">วัน</option></select>
+                                <select id="dob-month" style="padding: 12px 5px; cursor: pointer;" onchange="calculateAgeFromDOB()">
+                                    <option value="">เดือน</option>
+                                    <option value="1">ม.ค.</option><option value="2">ก.พ.</option>
+                                    <option value="3">มี.ค.</option><option value="4">เม.ย.</option>
+                                    <option value="5">พ.ค.</option><option value="6">มิ.ย.</option>
+                                    <option value="7">ก.ค.</option><option value="8">ส.ค.</option>
+                                    <option value="9">ก.ย.</option><option value="10">ต.ค.</option>
+                                    <option value="11">พ.ย.</option><option value="12">ธ.ค.</option>
+                                </select>
+                                <select id="dob-year" style="padding: 12px 5px; cursor: pointer;" onchange="calculateAgeFromDOB()"><option value="">พ.ศ.</option></select>
+                            </div>
+                            <div id="exact-age-display" style="font-size: 13px; color: var(--primary); margin-top: 8px; font-weight: 500; min-height: 18px; text-align: center;"></div>
+                        </div>
+                    </div>
+                    <div id="age-warning" class="age-warning"><i class="fa-solid fa-circle-exclamation"></i> แบบประกันนี้รับประกันตั้งแต่อายุ 20 - 55 ปีเท่านั้น</div>
+                </div>
+
+                <div class="form-group">
+                    <div class="sum-box">
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;">
+                            <label style="margin: 0; color: var(--text-dark); font-weight: 600;">ทุนประกันภัย</label>
+                            <strong style="color: var(--primary); font-size: 22px;"><span id="sum-display-text">1,000,000</span> บาท</strong>
+                        </div>
+                        
+                        <input type="range" id="sum-slider" class="gender-m" min="100000" max="10000000" step="100000" value="1000000" oninput="handleSlider(this.value)">
+                        
+                        <div class="quick-sums">
+                            <button onclick="setSum(500000)">5 แสน</button>
+                            <button onclick="setSum(1000000)">1 ล้าน</button>
+                            <button onclick="setSum(3000000)">3 ล้าน</button>
+                            <button onclick="setSum(10000000)">10 ล้าน</button>
+                        </div>
+                        
+                        <div style="margin-top: 15px; font-size: 14px; color: var(--text-grey); border-top: 1px dashed #ccc; padding-top: 10px;">
+                            รับบำนาญปีละ <strong>20% ของทุนประกัน</strong> = <strong style="color: var(--primary);"><span class="dynamic-annuity">200,000</span> บาท/ปี</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>เลือกระยะเวลาชำระเบี้ย</label>
+                    <div class="btn-group">
+                        <button class="btn-opt active" id="term-5-btn" onclick="selectPlan('85/5')"><i class="fa-solid fa-stopwatch"></i> 5 ปี</button>
+                        <button class="btn-opt" id="term-60-btn" onclick="selectPlan('85/60')"><i class="fa-solid fa-hourglass-end"></i> ถึงอายุ 60 ปี</button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>งวดการชำระ</label>
+                    <div class="btn-group">
+                        <button class="btn-opt active" id="p-year" onclick="setPeriod('year')"><i class="fa-regular fa-calendar"></i> รายปี</button>
+                        <button class="btn-opt" id="p-half" onclick="setPeriod('half')"><i class="fa-solid fa-calendar-days"></i> 6 เดือน</button>
+                        <button class="btn-opt" id="p-month" onclick="setPeriod('month')"><i class="fa-solid fa-calendar-day"></i> รายเดือน</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="agent-card">
+                <div class="agent-profile">
+                    <div class="agent-info-wrapper">
+                        <img src="agent.png" alt="นฤมล คำใบ" class="agent-photo" onerror="this.src='https://placehold.co/300x300/f5f5f5/999?text=Agent'">
+                        <div>
+                            <div style="font-size: 14px; color: var(--text-grey); margin-bottom: 2px;">ดูแลโดย:</div>
+                            <div style="font-size: 22px; font-weight: 700; color: var(--text-dark); line-height: 1.2;">
+                                นฤมล คำใบ <span style="font-weight: 400; font-size: 18px;">(ต๋อย)</span>
+                            </div>
+                            <div style="font-size: 15px; font-weight: 500; color: var(--primary); margin-top: 2px;">(ผู้จัดการขาย | FWD นวนคร)</div>
+                            
+                            <div style="font-size: 13px; color: var(--text-grey); margin-top: 8px; line-height: 1.5;">
+                                ใบอนุญาต: <span style="font-size: 16px; font-weight: 600; color: var(--text-dark);">6901010926</span><br>
+                                ประสบการณ์ <span id="exp-years">20</span> ปี
+                            </div>
+
+                            <a href="tel:0869017235" class="btn-call">
+                                <i class="fa-solid fa-phone"></i> โทร 086-901-7235
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            
+            <h2 style="margin-top: 0; color: var(--text-dark);">ผลประโยชน์และความคุ้มครองหลัก</h2>
+            
+            <div class="coverage-card">
+                <div class="cov-row">
+                    <div class="cov-left">คุ้มครองชีวิต<br>(ก่อนอายุ 60 ปี)</div>
+                    <div class="cov-right cov-right-top">
+                        <div class="cov-val-num">สูงสุด 105% ของเบี้ยสะสม</div>
+                        <div class="cov-val-sub">หรือ มูลค่าเวนคืนกรมธรรม์ แล้วแต่จำนวนใดจะมากกว่า</div>
+                    </div>
+                </div>
+
+                <div class="cov-timeline">
+                    <div class="timeline-track">
+                        <div class="t-dot" style="left: 0%;"><span>เริ่มต้น</span></div>
+                        <div class="t-dot highlight" style="left: 50%;"><span>อายุ 60 ปี</span></div>
+                        <div class="t-dot" style="left: 100%;"><span>อายุ 85 ปี</span></div>
+                    </div>
+                    <div class="pay-bar bar-5" id="timeline-pay-bar">ชำระเบี้ย 5 ปี</div>
+                </div>
+
+                <div class="cov-row cov-row-bot">
+                    <div class="cov-left" style="background-color: var(--secondary);">รับเงินบำนาญ</div>
+                    <div class="cov-right cov-bot-right">
+                        <div>
+                            <div class="bot-text-main">รับบำนาญปีละ <span class="dynamic-annuity" style="color: var(--secondary);">200,000</span> บาท</div>
+                            <div class="bot-text-sub">รับต่อเนื่องทุกปี (อายุ 60 - 85 ปี) รวม 26 งวด</div>
+                        </div>
+                        <div class="cashback-circle" style="background-color: var(--secondary); box-shadow: 0 0 0 5px white, 0 0 0 7px #e6f9ed, 0 5px 15px rgba(6, 199, 85, 0.3);">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <div class="txt-1">รวมรับสูงสุด</div>
+                            <div class="txt-2">520%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 20px;">เลือกแผนการชำระที่ต้องการ</h2>
+            
+            <div id="plans-list">
+                <div class="plan-card active" id="card-855" onclick="selectPlan('85/5')">
+                    <div class="plan-info">
+                        <h3>ชัวร์ เพนชัน 85/5 (ชำระ 5 ปี)</h3>
+                        <p>จบไว ไร้กังวล เหมาะสำหรับผู้ที่ต้องการจัดการเรื่องภาษีและบำนาญในระยะเวลาสั้นๆ</p>
+                    </div>
+                    <div class="plan-price">
+                        <div class="price-num" id="price-855">-</div>
+                        <div class="price-unit" id="unit-855">บาท/ปี</div>
+                    </div>
+                </div>
+
+                <div class="plan-card" id="card-8560" onclick="selectPlan('85/60')">
+                    <div class="plan-info">
+                        <h3>ชัวร์ เพนชัน 85/60 (ชำระถึงอายุ 60 ปี)</h3>
+                        <p>เบาใจ สบายกระเป๋า ทยอยชำระเบี้ยแบบเบาๆ พร้อมลดหย่อนภาษีได้ยาวๆ จนถึงเกษียณ</p>
+                    </div>
+                    <div class="plan-price">
+                        <div class="price-num" id="price-8560">-</div>
+                        <div class="price-unit" id="unit-8560">บาท/ปี</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="generate-table-btn" onclick="openBenefitTableWindow()">
+                <i class="fa-solid fa-file-invoice"></i> ดูตารางผลประโยชน์ฉบับเต็ม (Quotation)
+            </button>
+            <p style="text-align: center; font-size: 13px; color: var(--text-grey); margin-top: 10px;">คลิกเพื่อดูรายละเอียด, บันทึกเป็นรูปภาพ หรือดาวน์โหลด PDF</p>
+
+        </div>
+    </div>
+</div> <div class="sticky-bar" id="sticky-bar">
+    <div class="sticky-content">
+        <div>
+            <div style="font-size: 14px; color: var(--text-grey);">แผน <span id="stk-plan">85/5</span> • <span id="stk-period">รายปี</span></div>
+            <div style="font-size: 22px; font-weight: 700; color: var(--primary);"><span id="stk-price">0</span> <span style="font-size: 14px; font-weight: 400; color: #333;">บาท</span></div>
+        </div>
+        <div class="btn-line" onclick="sendToLineOA()">
+            <i class="fab fa-line" style="font-size: 24px;"></i> ปรึกษาตัวแทน
+        </div>
+    </div>
+</div>
+
+<div id="report-overlay">
+    </div>
+
+<script>
+    const rates = {
+        "85/5": {
+            20:{m:331.13,f:336.24}, 21:{m:343.39,f:348.50}, 22:{m:355.66,f:360.77}, 23:{m:367.92,f:373.03}, 24:{m:380.18,f:385.29},
+            25:{m:392.45,f:397.56}, 26:{m:404.71,f:409.82}, 27:{m:416.98,f:422.09}, 28:{m:429.24,f:434.35}, 29:{m:441.50,f:446.61},
+            30:{m:453.77,f:458.88}, 31:{m:466.03,f:471.14}, 32:{m:478.30,f:483.41}, 33:{m:490.56,f:495.67}, 34:{m:502.82,f:507.93},
+            35:{m:515.09,f:520.20}, 36:{m:528.90,f:534.03}, 37:{m:543.25,f:548.38}, 38:{m:557.60,f:562.73}, 39:{m:571.95,f:577.08},
+            40:{m:586.30,f:591.43}, 41:{m:600.65,f:605.78}, 42:{m:615.00,f:620.13}, 43:{m:629.35,f:634.48}, 44:{m:643.70,f:648.83},
+            45:{m:658.05,f:663.18}, 46:{m:682.24,f:687.44}, 47:{m:696.80,f:702.00}, 48:{m:711.36,f:716.56}, 49:{m:728.00,f:733.20},
+            50:{m:744.64,f:749.84}, 51:{m:761.28,f:766.48}, 52:{m:777.92,f:783.12}, 53:{m:794.56,f:799.76}, 54:{m:811.20,f:816.40}
+        },
+        "85/60": {
+            20:{m:59.16,f:60.18}, 21:{m:62.22,f:63.24}, 22:{m:65.28,f:66.30}, 23:{m:68.34,f:69.36}, 24:{m:71.40,f:72.42},
+            25:{m:74.46,f:75.48}, 26:{m:77.52,f:78.54}, 27:{m:81.60,f:82.62}, 28:{m:85.68,f:86.70}, 29:{m:90.78,f:91.80},
+            30:{m:95.88,f:96.90}, 31:{m:100.98,f:102.00}, 32:{m:106.08,f:107.10}, 33:{m:111.69,f:112.71}, 34:{m:117.30,f:118.32},
+            35:{m:123.42,f:124.44}, 36:{m:130.05,f:131.07}, 37:{m:137.19,f:138.21}, 38:{m:144.84,f:145.86}, 39:{m:154.02,f:155.04},
+            40:{m:164.22,f:165.24}, 41:{m:175.44,f:176.46}, 42:{m:187.68,f:188.70}, 43:{m:201.45,f:202.98}, 44:{m:216.75,f:218.28},
+            45:{m:234.60,f:236.64}, 46:{m:258.75,f:260.82}, 47:{m:282.56,f:284.63}, 48:{m:310.50,f:312.57}, 49:{m:343.10,f:345.69},
+            50:{m:382.95,f:385.54}, 51:{m:431.60,f:434.18}, 52:{m:492.66,f:495.25}, 53:{m:570.29,f:572.87}, 54:{m:674.82,f:677.41},
+            55:{m:820.76,f:823.34}
+        }
+    };
+
+    let currentGender = 'male';
+    let currentPlan = '85/5';
+    let currentPeriod = 'year'; 
+    let sumInsured = 1000000;
+    let activePlanPremium = 0;
+    let activeAnnualizedPremium = 0;
+
+    function formatNum(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+    function setGender(g) {
+        currentGender = g;
+        document.getElementById('m-btn').classList.toggle('active', g === 'male');
+        document.getElementById('f-btn').classList.toggle('active', g === 'female');
+        
+        const slider = document.getElementById('sum-slider');
+        if (g === 'male') { slider.classList.remove('gender-f'); slider.classList.add('gender-m'); } 
+        else { slider.classList.remove('gender-m'); slider.classList.add('gender-f'); }
+        calculate();
+    }
+
+    function setPeriod(p) {
+        currentPeriod = p;
+        document.getElementById('p-year').classList.toggle('active', p === 'year');
+        document.getElementById('p-half').classList.toggle('active', p === 'half');
+        document.getElementById('p-month').classList.toggle('active', p === 'month');
+        calculate();
+    }
+
+    function handleSlider(val) {
+        sumInsured = parseInt(val);
+        document.getElementById('sum-display-text').innerText = formatNum(sumInsured);
+        calculate();
+    }
+
+    function setSum(v) {
+        sumInsured = v;
+        document.getElementById('sum-slider').value = v;
+        document.getElementById('sum-display-text').innerText = formatNum(v);
+        calculate();
+    }
+
+    function selectPlan(p) {
+        if(document.getElementById(`card-${p.replace('/','')}`).classList.contains('disabled')) return;
+        currentPlan = p;
+        document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
+        document.getElementById(`card-${p.replace('/','')}`).classList.add('active');
+
+        // อัปเดตปุ่มเลือกระยะเวลาฝั่งซ้ายให้ตรงกัน
+        document.getElementById('term-5-btn').classList.toggle('active', p === '85/5');
+        document.getElementById('term-60-btn').classList.toggle('active', p === '85/60');
+
+        calculate();
+    }
+
+    function calculate() {
+        const ageInput = document.getElementById('age-input');
+        let age = parseInt(ageInput.value) || 30;
+        const warning = document.getElementById('age-warning');
+        
+        if (age < 20 || age > 55) warning.style.display = 'block';
+        else warning.style.display = 'none';
+
+        let annuity = sumInsured * 0.20;
+        document.querySelectorAll('.dynamic-annuity').forEach(el => el.innerText = formatNum(annuity));
+
+        const plans = ["85/5", "85/60"];
+        let periodText = currentPeriod === 'year' ? 'บาท/ปี' : (currentPeriod === 'half' ? 'บาท/6 เดือน' : 'บาท/เดือน');
+        let multiplier = currentPeriod === 'year' ? 1 : (currentPeriod === 'half' ? 0.52 : 0.09);
+        let annualizedMultiplier = currentPeriod === 'year' ? 1 : (currentPeriod === 'half' ? 2 : 12);
+
+        plans.forEach(p => {
+            const card = document.getElementById(`card-${p.replace('/','')}`);
+            const priceEl = document.getElementById(`price-${p.replace('/','')}`);
+            const unitEl = document.getElementById(`unit-${p.replace('/','')}`);
+            const termBtn = p === '85/5' ? document.getElementById('term-5-btn') : document.getElementById('term-60-btn');
+            let maxAge = p === '85/5' ? 54 : 55;
+
+            if (age < 20 || age > maxAge) {
+                card.classList.add('disabled');
+                termBtn.disabled = true; // ปิดปุ่มฝั่งซ้ายถ้าอายุเกิน
+                priceEl.innerText = "ไม่รองรับ";
+                if (currentPlan === p && p === '85/5' && age === 55) selectPlan('85/60');
+            } else {
+                card.classList.remove('disabled');
+                termBtn.disabled = false; // เปิดปุ่มฝั่งซ้ายถ้าอายุอยู่ในเกณฑ์
+                const genderKey = currentGender === 'male' ? 'm' : 'f';
+                const ratePerThousand = rates[p][age][genderKey];
+                const annualPremium = (sumInsured / 1000) * ratePerThousand;
+                const finalInstallment = Math.ceil(annualPremium * multiplier);
+
+                priceEl.innerText = formatNum(finalInstallment);
+                unitEl.innerText = periodText;
+
+                if (p === currentPlan) {
+                    document.getElementById('stk-price').innerText = formatNum(finalInstallment);
+                    document.getElementById('stk-plan').innerText = p;
+                    document.getElementById('stk-period').innerText = currentPeriod === 'year' ? 'รายปี' : (currentPeriod === 'half' ? 'ราย 6 เดือน' : 'รายเดือน');
+                    
+                    activePlanPremium = finalInstallment;
+                    activeAnnualizedPremium = finalInstallment * annualizedMultiplier;
+                    
+                    const payBar = document.getElementById('timeline-pay-bar');
+                    if(p === '85/5') {
+                        payBar.className = 'pay-bar bar-5';
+                        payBar.innerText = 'ชำระเบี้ย 5 ปี';
+                        payBar.style.width = '25%';
+                    } else {
+                        payBar.className = 'pay-bar bar-60';
+                        payBar.innerText = 'ชำระเบี้ยถึงอายุ 60 ปี';
+                        payBar.style.width = '50%';
+                    }
+                }
+            }
+        });
+    }
+
+    /* =========================================
+       ฟังก์ชันเปิด ปิด และบันทึกรูปภาพ/PDF ตารางผลประโยชน์
+       ========================================= */
+
+    function openBenefitTableWindow() {
+        const age = parseInt(document.getElementById('age-input').value) || 30;
+        if(age < 20 || age > 55) return alert("อายุไม่เข้าเกณฑ์รับประกัน");
+
+        const planName = currentPlan === '85/5' ? 'ชัวร์ เพนชัน 85/5' : 'ชัวร์ เพนชัน 85/60';
+        const payYears = currentPlan === '85/5' ? 5 : (60 - age);
+        const periodTxt = currentPeriod === 'year' ? 'รายปี' : (currentPeriod === 'half' ? 'ราย 6 เดือน' : 'รายเดือน');
+        const totalBasePremium = activeAnnualizedPremium * payYears;
+        const totalAnnuity = sumInsured * 0.20 * 26;
+
+        let htmlContent = `
+            <button class="close-report-btn" onclick="closeReport()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="report-content-wrapper">
+                <div class="report-container" id="capture-area" style="margin: 0 auto;">
+                    <div class="report-header">
+                        <h1>ตารางผลประโยชน์และเบี้ยประกันภัย</h1>
+                        <div style="font-size: 18px; color: #555;">แบบประกันบำนาญลดหย่อนภาษี :  <strong>FWD ${planName}</strong></div>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">เพศ: <span>${currentGender==='male'?'ชาย':'หญิง'}</span></div>
+                        <div class="info-item">ทุนประกันภัย: <span>${formatNum(sumInsured)} บาท</span></div>
+                        <div class="info-item">อายุเริ่มต้น: <span>${age} ปี</span></div>
+                        <div class="info-item">งวดการชำระ: <span>${periodTxt}</span></div>
+                        <div class="info-item">ระยะเวลาชำระเบี้ย: <span>${payYears} ปี</span></div>
+                        <div class="info-item">เบี้ยประกันต่อ${periodTxt}: <span>${formatNum(activePlanPremium)} บาท</span></div>
+                    </div>
+
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>สิ้นปีที่</th>
+                                <th>อายุ</th>
+                                <th>เบี้ยชำระ</th>
+                                <th>เบี้ยสะสม</th>
+                                <th>คุ้มครองชีวิต</th>
+                                <th>รับบำนาญ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+        `;
+
+        let cumulativePremium = 0;
+        let currentAge = age;
+        
+        for (let policyYear = 1; currentAge <= 85; policyYear++) {
+            currentAge = age + policyYear - 1;
+            let premiumPaidThisYear = 0;
+            if (policyYear <= payYears) {
+                premiumPaidThisYear = activeAnnualizedPremium;
+                cumulativePremium += premiumPaidThisYear;
+            }
+            
+            let deathBenefit = policyYear <= 2 ? cumulativePremium : cumulativePremium * 1.05;
+            let deathBenefitStr = currentAge >= 60 ? "-" : formatNum(Math.floor(deathBenefit));
+
+            let annuityValue = 0;
+            if (currentAge >= 60 && currentAge <= 85) {
+                annuityValue = sumInsured * 0.20;
+            }
+
+            let rowClass = "phase-wait";
+            if (policyYear <= payYears) rowClass = "phase-pay";
+            if (currentAge >= 60) rowClass = "phase-receive";
+
+            htmlContent += `
+                            <tr class="${rowClass}">
+                                <td>${policyYear}</td>
+                                <td>${currentAge}</td>
+                                <td>${premiumPaidThisYear > 0 ? formatNum(premiumPaidThisYear) : "-"}</td>
+                                <td>${formatNum(cumulativePremium)}</td>
+                                <td>${deathBenefitStr}</td>
+                                <td>${annuityValue > 0 ? formatNum(annuityValue) : "-"}</td>
+                            </tr>
+            `;
+            if(currentAge === 85) break; 
+        }
+
+        htmlContent += `
+                        </tbody>
+                    </table>
+                    
+                    <div class="summary-cards">
+                        <div class="s-card highlight">
+                            <div class="s-title">รวมเบี้ยที่ต้องชำระตลอดสัญญา</div>
+                            <div class="s-val">${formatNum(totalBasePremium)} บาท</div>
+                        </div>
+                        <div class="s-card green">
+                            <div class="s-title">รวมรับบำนาญทั้งหมด (อายุ 60-85 ปี)</div>
+                            <div class="s-val">${formatNum(totalAnnuity)} บาท</div>
+                        </div>
+                        <div class="s-card gray">
+                            <div class="s-title">ผลประโยชน์ส่วนต่าง (กำไรสุทธิ)</div>
+                            <div class="s-val" style="color: #06C755;">${formatNum(totalAnnuity - totalBasePremium)} บาท</div>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 13px; color: #777; line-height: 1.6;">
+                        <strong>หมายเหตุ:</strong><br>
+                        - ผลประโยชน์ความคุ้มครองชีวิตแสดงค่าประมาณการตามเงื่อนไข (105% ของเบี้ยสะสม)<br>
+                        - กรณีเสียชีวิตในช่วงรับบำนาญ บริษัทฯ การันตีการจ่ายบำนาญขั้นต่ำ 15 ปี 
+                    </div>
+
+                    <div class="report-footer">
+                        <div class="report-footer-left">
+                            <img src="agent.png" alt="นฤมล คำใบ" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid #e86614;" onerror="this.src='https://placehold.co/300x300/f5f5f5/999?text=Agent'">
+                            <div style="text-align: left;">
+                                <strong style="color:#e86614; font-size:16px;">ตัวแทนดูแล: นฤมล คำใบ (ต๋อย)</strong><br>
+                                ผู้จัดการขาย ประจำสำนักงานตัวแทน FWD นวนคร<br>
+                                ใบอนุญาตตัวแทนประกันชีวิตเลขที่: 6901010926
+                            </div>
+                        </div>
+                        <div style="text-align: right; margin-top: 10px;">
+                            <strong>ติดต่อสอบถาม หรือ ทำสัญญา</strong><br>
+                            <span style="font-size: 18px; font-weight: bold; color: #222;">📞 โทร: 086-901-7235</span>
+                        </div>
+                    </div>
+                </div> <div class="action-buttons">
+                    <button onclick="window.print()" class="btn-act btn-print">
+                        <i class="fa-solid fa-print"></i> พิมพ์
+                    </button>
+                    <button onclick="saveAsImage()" class="btn-act btn-save" id="save-btn">
+                        <i class="fa-solid fa-image"></i> รูปภาพ
+                    </button>
+                    <button onclick="saveAsPDF()" class="btn-act btn-pdf" id="pdf-btn">
+                        <i class="fa-solid fa-file-pdf"></i> บันทึก PDF (ส่งแชร์)
+                    </button>
+                </div>
+            </div> `;
+
+        // สลับซ่อนหน้าหลัก และแสดงหน้า Overlay แทน
+        document.getElementById('main-content').style.display = 'none';
+        document.getElementById('sticky-bar').style.display = 'none';
+        
+        const overlay = document.getElementById('report-overlay');
+        overlay.innerHTML = htmlContent;
+        overlay.style.display = 'block';
+        window.scrollTo(0,0);
+    }
+
+    function closeReport() {
+        document.getElementById('report-overlay').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('sticky-bar').style.display = 'block';
+        
+        // กระตุ้นอีเวนท์ Scroll เพื่ออัปเดตสถานะ Sticky bar ทันที
+        window.dispatchEvent(new Event('scroll')); 
+        window.scrollTo(0,0);
+    }
+
+    // ฟังก์ชันเซฟรูปภาพ
+    function saveAsImage() {
+        const btn = document.getElementById('save-btn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> รอสักครู่...';
+        btn.disabled = true;
+
+        window.scrollTo(0,0);
+        const target = document.getElementById("capture-area");
+        
+        // บังคับความกว้างให้เป็น Desktop ก่อนถ่ายภาพ ป้องกันรูปแคบยาวบนมือถือ
+        const origWidth = target.style.width;
+        const origMaxWidth = target.style.maxWidth;
+        target.style.width = "900px";
+        target.style.maxWidth = "900px";
+        
+        setTimeout(() => {
+            html2canvas(target, {
+                scale: 3, // ความคมชัด 3 เท่า (ขนาดพอดี)
+                backgroundColor: "#ffffff",
+                useCORS: true,
+                windowWidth: 1024 // บังคับให้ระบบมองเป็นจอคอม
+            }).then(canvas => {
+                // คืนค่าความกว้างเดิม
+                target.style.width = origWidth;
+                target.style.maxWidth = origMaxWidth;
+
+                const imgData = canvas.toDataURL("image/jpeg", 0.95);
+                const wrapper = document.getElementById('report-content-wrapper');
+                wrapper.innerHTML = `
+                    <div style="text-align:center; padding: 10px; max-width: 900px; margin: 0 auto;">
+                        <h2 style="margin-top:0; color: #06C755;"><i class="fa-solid fa-circle-check"></i> สร้างรูปภาพสำเร็จ!</h2>
+                        <div style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 15px; border: 1px solid #ffeeba;">
+                            <strong>📱 สำหรับมือถือ:</strong> แตะค้างที่รูปภาพด้านล่าง แล้วเลือก <b>"บันทึกรูปภาพ"</b> หรือ <b>"แชร์"</b><br>
+                            <strong>💻 สำหรับคอมฯ:</strong> คลิกขวาที่รูป แล้วเลือก <b>"Save image as..."</b>
+                        </div>
+                        <img src="${imgData}" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid #ddd; margin-bottom: 20px;">
+                        <br>
+                        <button onclick="closeReport()" style="background: #333; color: white; padding: 12px 30px; font-family:'Prompt', sans-serif; font-size:16px; font-weight: 600; border-radius:8px; border:none; cursor:pointer; margin-bottom: 50px;">
+                            <i class="fa-solid fa-arrow-left"></i> กลับไปที่หน้าคำนวณเบี้ยประกัน
+                        </button>
+                    </div>
+                `;
+            }).catch(err => {
+                target.style.width = origWidth;
+                target.style.maxWidth = origMaxWidth;
+                alert("เกิดข้อผิดพลาดในการสร้างรูปภาพ");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }, 800);
+    }
+
+    // ฟังก์ชันเซฟเป็น PDF
+    function saveAsPDF() {
+        const btn = document.getElementById('pdf-btn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังสร้าง PDF...';
+        btn.disabled = true;
+
+        window.scrollTo(0,0);
+        const target = document.getElementById("capture-area");
+
+        // บังคับความกว้างให้เป็น Desktop ป้องกันหน้ายาวเป็นเส้นก๋วยเตี๋ยว
+        const origWidth = target.style.width;
+        const origMaxWidth = target.style.maxWidth;
+        target.style.width = "900px";
+        target.style.maxWidth = "900px";
+
+        setTimeout(() => {
+            html2canvas(target, {
+                scale: 3, // ความคมชัด 3 เท่า (ชัดเจ๋ง ไม่แตก)
+                backgroundColor: "#ffffff",
+                useCORS: true,
+                windowWidth: 1024 // บังคับให้ระบบมองเป็นจอคอม
+            }).then(canvas => {
+                // คืนค่าความกว้างเดิม
+                target.style.width = origWidth;
+                target.style.maxWidth = origMaxWidth;
+
+                const imgData = canvas.toDataURL('image/jpeg', 0.95); // แปลงเป็น JPEG และบีบอัดคุณภาพ 95%
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+                
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                // วางภาพหน้าแรก (ใช้ 'FAST' เพื่อบีบขนาดไฟล์ไม่ให้ใหญ่จนส่งไม่ได้)
+                pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, imgHeight, undefined, 'FAST');
+                heightLeft -= pageHeight;
+
+                // วนลูปตัดกระดาษ หากหน้ายาวกว่า A4 (Pagination)
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, imgHeight, undefined, 'FAST');
+                    heightLeft -= pageHeight;
+                }
+
+                const fileName = "ใบเสนอราคา-FWD-SurePension.pdf";
+
+                try {
+                    const pdfBlob = pdf.output('blob');
+                    const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+                    
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        navigator.share({
+                            files: [file],
+                            title: 'ใบเสนอราคา FWD Sure Pension',
+                            text: 'รายละเอียดผลประโยชน์การวางแผนบำนาญ'
+                        }).then(() => {
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                        }).catch(err => {
+                            pdf.save(fileName);
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                        });
+                    } else {
+                        pdf.save(fileName);
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }
+                } catch (e) {
+                     pdf.save(fileName);
+                     btn.innerHTML = originalText;
+                     btn.disabled = false;
+                }
+
+            }).catch(err => {
+                target.style.width = origWidth;
+                target.style.maxWidth = origMaxWidth;
+                alert("เกิดข้อผิดพลาดในการสร้าง PDF กรุณาลองใหม่อีกครั้ง");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }, 800);
+    }
+
+    /* =========================================
+       ฟังก์ชันจัดการเรื่องวันเกิดและอายุ
+       ========================================= */
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const daySelect = document.getElementById('dob-day');
+        if (daySelect && daySelect.options.length <= 1) { 
+            for(let i = 1; i <= 31; i++) daySelect.add(new Option(i, i));
+        }
+
+        const yearSelect = document.getElementById('dob-year');
+        if (yearSelect && yearSelect.options.length <= 1) {
+            const currentYearBE = new Date().getFullYear() + 543;
+            for(let i = currentYearBE; i >= currentYearBE - 90; i--) yearSelect.add(new Option(i, i));
+        }
+    });
+
+    function handleManualAge() {
+        document.getElementById('dob-day').value = ""; document.getElementById('dob-month').value = ""; document.getElementById('dob-year').value = "";
+        document.getElementById('exact-age-display').innerText = ""; 
+        calculate(); 
+    }
+
+    function calculateAgeFromDOB() {
+        const d = document.getElementById('dob-day').value, m = document.getElementById('dob-month').value, y = document.getElementById('dob-year').value;
+        const exactAgeDisplay = document.getElementById('exact-age-display');
+
+        if(!d || !m || !y) { exactAgeDisplay.innerText = ""; return; }
+        
+        const birthYearCE = parseInt(y) - 543;
+        const birthDate = new Date(birthYearCE, parseInt(m) - 1, parseInt(d));
+        const today = new Date();
+        
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+        
+        if (days < 0) { months--; days += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+        if (months < 0) { years--; months += 12; }
+        
+        exactAgeDisplay.innerText = `(อายุ ${years} ปี ${months} เดือน ${days} วัน)`;
+        document.getElementById('age-input').value = years;
+        calculate(); 
+    }
+
+    // ฟังก์ชันควบคุมการแสดง Sticky Bar เมื่อเลื่อนหน้าจอ
+    window.addEventListener('scroll', function() {
+        const stickyBar = document.getElementById('sticky-bar');
+        if (window.scrollY > 250) {
+            stickyBar.classList.add('show');
+        } else {
+            stickyBar.classList.remove('show');
+        }
+    });
+
+    // แก้ไขฟังก์ชันเป็นลิงก์ไปยัง LINE OA พร้อมระบบคัดลอกข้อความ
+    function sendToLineOA() {
+        const age = document.getElementById('age-input').value || 30;
+        const gender = currentGender === 'male' ? 'ชาย' : 'หญิง';
+        const sum = document.getElementById('sum-display-text').innerText;
+        const plan = currentPlan === '85/5' ? 'FWD ชัวร์ เพนชัน 85/5' : 'FWD ชัวร์ เพนชัน 85/60';
+        
+        let periodText = '';
+        if (currentPeriod === 'year') periodText = 'ปี';
+        else if (currentPeriod === 'half') periodText = '6 เดือน';
+        else periodText = 'เดือน';
+        
+        const price = document.getElementById('stk-price').innerText;
+
+        // รูปแบบข้อความแบบเดียวกับที่ต้องการ (แพ็กเกจ, เพศ, อายุ, ทุนประกันหลัก, เบี้ยรวม)
+        const message = `สนใจแพ็กเกจ ${plan}\nเพศ: ${gender}\nอายุ: ${age} ปี\nทุนประกันหลัก: ${sum} บาท\nเบี้ยรวมประมาณ: ${price} บาท/${periodText}`;
+
+        // ฟังก์ชันช่วยคัดลอกข้อความและเปิด LINE
+        const openLine = () => {
+            alert("✅ คัดลอกข้อมูลสรุปเรียบร้อยแล้ว!\n\nเมื่อหน้าต่าง LINE เปิดขึ้นมา ให้กดค้างที่ช่องพิมพ์ข้อความ แล้วเลือก 'วาง' (Paste) เพื่อส่งให้ตัวแทนได้เลยครับ");
+            window.open("https://lin.ee/uS2hb0q", "_blank");
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(message).then(openLine).catch(() => {
+                window.open("https://lin.ee/uS2hb0q", "_blank");
+            });
+        } else {
+            const textArea = document.createElement("textarea");
+            textArea.value = message;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                openLine();
+            } catch (err) {
+                window.open("https://lin.ee/uS2hb0q", "_blank");
+            }
+            document.body.removeChild(textArea);
+        }
+    }
+
+    calculate();
+</script>
+</body>
+</html>
